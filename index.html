@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="منحتي - بوابتك الذكية للمنح الدراسية العالمية. ابحث عن منحتك المثالية من بين آلاف الفرص العالمية." />
+  <title>منحتي — بوابتك للمنح العالمية</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">مَنحَتي</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#scholarships">المنح</a></li>
+        <li><a href="#guides">الأدلة</a></li>
+        <li><a href="#tools">الأدوات</a></li>
+        <li><a href="#ai-assistant">المساعد الذكي</a></li>
+        <li><a href="#articles">مقالات</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-alert" onclick="openAlertModal()">
+          <span class="btn-icon">🔔</span>
+          <span class="btn-text">تنبيهاتي</span>
+        </button>
+        <button class="btn-admin" onclick="openAdminPanel()">
+          <span class="btn-icon">⚙</span>
+          <span class="btn-text">الإدارة</span>
+        </button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="فتح القائمة">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#scholarships" onclick="toggleMenu()">🎓 المنح</a>
+      <a href="#guides" onclick="toggleMenu()">🗺 الأدلة</a>
+      <a href="#tools" onclick="toggleMenu()">🛠 الأدوات</a>
+      <a href="#ai-assistant" onclick="toggleMenu()">🤖 المساعد الذكي</a>
+      <a href="#articles" onclick="toggleMenu()">📝 مقالات</a>
+      <div class="mobile-actions">
+        <button class="btn-alert" onclick="openAlertModal(); toggleMenu()">🔔 تنبيهاتي</button>
+        <button class="btn-admin" onclick="openAdminPanel(); toggleMenu()">⚙ الإدارة</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======= HERO ======= -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-lines"></div>
+      <div class="particles" id="particles"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        ✦ أكثر من 500 منحة موثقة ومحدّثة
+      </div>
+      <h1 class="hero-title">
+        ابحث عن منحتك
+        <span class="hero-highlight">بذكاء</span>
+      </h1>
+      <p class="hero-subtitle">
+        لا مزيد من التيه في مئات الجروبات. منصة واحدة تجمع أفضل المنح الدراسية العالمية، مصنفةً حسب ملفك الشخصي.
+      </p>
+      <!-- Smart Search Bar -->
+      <div class="search-wrapper">
+        <div class="search-bar">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="ابحث عن منحة، دولة، أو تخصص..." oninput="filterScholarships()" />
+          <button class="search-btn" onclick="filterScholarships()">بحث</button>
+        </div>
+        <div class="quick-filters">
+          <button class="qf-btn active" onclick="setFilter('all', this)">الكل</button>
+          <button class="qf-btn" onclick="setFilter('bachelor', this)">بكالوريوس</button>
+          <button class="qf-btn" onclick="setFilter('master', this)">ماجستير</button>
+          <button class="qf-btn" onclick="setFilter('phd', this)">دكتوراه</button>
+          <button class="qf-btn" onclick="setFilter('short', this)">قصيرة المدى</button>
+          <button class="qf-btn" onclick="setFilter('course', this)">كورسات مجانية</button>
+        </div>
+      </div>
+    </div>
+    <!-- Floating Stats -->
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num" data-target="500">0</span>
+        <span class="stat-label">منحة موثقة</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-target="80">0</span>
+        <span class="stat-label">دولة حول العالم</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" data-target="12000">0</span>
+        <span class="stat-label">طالب مستفيد</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CATEGORY TABS ======= -->
+  <section class="categories-section" id="scholarships">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">🎓 استكشاف</div>
+        <h2>استكشف المنح حسب التصنيف</h2>
+        <p>اختر ما يناسب مرحلتك الدراسية</p>
+      </div>
+      <!-- Country Filter -->
+      <div class="country-filter-bar">
+        <span class="filter-label">🌍 فلتر:</span>
+        <select id="countryFilter" onchange="filterScholarships()">
+          <option value="all">جميع الدول</option>
+          <option value="تركيا">🇹🇷 تركيا</option>
+          <option value="ألمانيا">🇩🇪 ألمانيا</option>
+          <option value="رومانيا">🇷🇴 رومانيا</option>
+          <option value="الصين">🇨🇳 الصين</option>
+          <option value="المجر">🇭🇺 المجر</option>
+          <option value="كندا">🇨🇦 كندا</option>
+          <option value="أمريكا">🇺🇸 أمريكا</option>
+          <option value="اليابان">🇯🇵 اليابان</option>
+        </select>
+        <select id="fieldFilter" onchange="filterScholarships()">
+          <option value="all">جميع التخصصات</option>
+          <option value="هندسة">هندسة</option>
+          <option value="طب">طب</option>
+          <option value="إدارة أعمال">إدارة أعمال</option>
+          <option value="علوم حاسوب">علوم حاسوب</option>
+          <option value="أدب">أدب</option>
+          <option value="اقتصاد">اقتصاد</option>
+        </select>
+        <span class="results-count" id="resultsCount">تعرض 8 منح</span>
+      </div>
+
+      <!-- Scholarship Cards Grid -->
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <div class="no-results" id="noResults" style="display:none;">
+        <span>🔍</span>
+        <p>لا توجد منح تطابق بحثك. جرّب كلمات مختلفة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SCHOLARSHIP DETAIL MODAL ======= -->
+  <div class="modal-overlay" id="scholarshipModal" onclick="closeModal('scholarshipModal')">
+    <div class="modal-box scholarship-detail" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('scholarshipModal')">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ======= ROADMAP SECTION ======= -->
+  <section class="roadmap-section" id="guides">
+    <div class="container">
+      <div class="section-header light">
+        <div class="section-tag">🗺 أدلة التقديم</div>
+        <h2>خريطة الطريق للمنح الكبرى</h2>
+        <p>دليل خطوة بخطوة للتقديم على أبرز المنح العالمية</p>
+      </div>
+      <div class="roadmap-cards">
+        <div class="roadmap-card" onclick="openRoadmap('turkey')">
+          <div class="rmap-flag">🇹🇷</div>
+          <h3>المنحة التركية الحكومية</h3>
+          <p>دليل شامل للتقديم على Türkiye Bursları خطوة بخطوة</p>
+          <div class="rmap-steps-preview">
+            <span>التسجيل</span><span class="arrow">→</span><span>الأوراق</span><span class="arrow">→</span><span>المقابلة</span><span class="arrow">→</span><span>القبول</span>
+          </div>
+          <button class="btn-roadmap">اعرض الخريطة ←</button>
+        </div>
+        <div class="roadmap-card" onclick="openRoadmap('romania')">
+          <div class="rmap-flag">🇷🇴</div>
+          <h3>المنحة الرومانية الحكومية</h3>
+          <p>كل ما تحتاجه للتقديم على منح الحكومة الرومانية</p>
+          <div class="rmap-steps-preview">
+            <span>البحث</span><span class="arrow">→</span><span>التوثيق</span><span class="arrow">→</span><span>التقديم</span><span class="arrow">→</span><span>القبول</span>
+          </div>
+          <button class="btn-roadmap">اعرض الخريطة ←</button>
+        </div>
+        <div class="roadmap-card" onclick="openRoadmap('daad')">
+          <div class="rmap-flag">🇩🇪</div>
+          <h3>منحة DAAD الألمانية</h3>
+          <p>دليل التقديم على منح الخدمة الأكاديمية الألمانية</p>
+          <div class="rmap-steps-preview">
+            <span>اللغة</span><span class="arrow">→</span><span>الموافقة</span><span class="arrow">→</span><span>الملف</span><span class="arrow">→</span><span>القبول</span>
+          </div>
+          <button class="btn-roadmap">اعرض الخريطة ←</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap Modal -->
+  <div class="modal-overlay" id="roadmapModal" onclick="closeModal('roadmapModal')">
+    <div class="modal-box roadmap-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('roadmapModal')">✕</button>
+      <div id="roadmapContent"></div>
+    </div>
+  </div>
+
+  <!-- ======= TOOLS SECTION ======= -->
+  <section class="tools-section" id="tools">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">🛠 أدوات</div>
+        <h2>أدوات التحضير المجانية</h2>
+        <p>كل ما تحتاجه لتقديم منحة احترافية</p>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-emoji">📄</div>
+          <h3>قالب CV احترافي</h3>
+          <p>نموذج سيرة ذاتية مُصمم خصيصاً للتقديم على المنح الدراسية الدولية</p>
+          <div class="tool-tags"><span>Word</span><span>جاهز للطباعة</span></div>
+          <button class="btn-download" onclick="downloadTool('cv')">تحميل مجاني ↓</button>
+        </div>
+        <div class="tool-card">
+          <div class="tool-emoji">✍️</div>
+          <h3>قالب Motivation Letter</h3>
+          <p>نموذج خطاب نية احترافي مع تعليمات تفصيلية لكل فقرة</p>
+          <div class="tool-tags"><span>Word</span><span>مُجرَّب ومعتمد</span></div>
+          <button class="btn-download" onclick="downloadTool('motivation')">تحميل مجاني ↓</button>
+        </div>
+        <div class="tool-card">
+          <div class="tool-emoji">📋</div>
+          <h3>قالب خطاب التوصية</h3>
+          <p>نموذج لمشرفك الأكاديمي مع نقاط قوة واضحة وصياغة احترافية</p>
+          <div class="tool-tags"><span>Word</span><span>للمشرف الأكاديمي</span></div>
+          <button class="btn-download" onclick="downloadTool('recommendation')">تحميل مجاني ↓</button>
+        </div>
+        <div class="tool-card">
+          <div class="tool-emoji">📊</div>
+          <h3>جدول تتبع التقديم</h3>
+          <p>جدول Excel لمتابعة حالة تقديماتك على أكثر من منحة في آنٍ واحد</p>
+          <div class="tool-tags"><span>Excel</span><span>جديد ✦</span></div>
+          <button class="btn-download" onclick="downloadTool('tracker')">تحميل مجاني ↓</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= AI ASSISTANT SECTION ======= -->
+  <section class="ai-section" id="ai-assistant">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">🤖 مساعد ذكي</div>
+        <h2>استشر مساعدك الذكي للمنح</h2>
+        <p>اسأله عن أي منحة، متطلبات، أو نصائح — يجيبك بالعربي فوراً</p>
+      </div>
+      <div class="ai-chat-box">
+        <div class="ai-chat-header">
+          <div class="ai-avatar">
+            <span class="ai-avatar-icon">✦</span>
+            <div class="ai-pulse"></div>
+          </div>
+          <div class="ai-header-info">
+            <div class="ai-name">مساعد منحتي</div>
+            <div class="ai-status"><span class="ai-dot"></span> متصل ومستعد للمساعدة</div>
+          </div>
+        </div>
+        <div class="ai-messages" id="aiMessages">
+          <div class="ai-msg ai-msg-bot">
+            <div class="ai-msg-bubble">
+              مرحباً! 👋 أنا مساعدك الذكي في <strong>منحتي</strong>. يمكنني مساعدتك في:
+              <br><br>
+              🎓 اختيار المنحة المناسبة لملفك<br>
+              📝 تحضير وثائق التقديم<br>
+              🌍 المقارنة بين المنح المختلفة<br>
+              💡 نصائح لرفع فرص قبولك
+              <br><br>
+              ماذا تريد أن تعرف؟
+            </div>
+          </div>
+        </div>
+        <div class="ai-quick-questions">
+          <button class="ai-qbtn" onclick="askAI('ما هي أفضل منحة لتخصص الهندسة؟')">🔧 منح الهندسة</button>
+          <button class="ai-qbtn" onclick="askAI('كيف أكتب Motivation Letter مقنعة؟')">✍️ خطاب النية</button>
+          <button class="ai-qbtn" onclick="askAI('ما هي متطلبات المنحة التركية؟')">🇹🇷 المنحة التركية</button>
+          <button class="ai-qbtn" onclick="askAI('ما هي المنح المتاحة للبكالوريوس؟')">🎓 منح البكالوريوس</button>
+        </div>
+        <div class="ai-input-row">
+          <input type="text" id="aiInput" placeholder="اسأل عن أي منحة أو متطلب..." onkeydown="if(event.key==='Enter')sendAI()" />
+          <button class="ai-send-btn" onclick="sendAI()">
+            <span id="aiSendIcon">إرسال ←</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SUCCESS STORIES ======= -->
+  <section class="stories-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">🌟 قصص نجاح</div>
+        <h2>طلاب حققوا حلمهم</h2>
+        <p>من هنا انطلقت رحلتهم</p>
+      </div>
+      <div class="stories-grid">
+        <div class="story-card">
+          <div class="story-quote">"</div>
+          <p class="story-text">ما كنت أعرف من أين أبدأ، بس منحتي جمع لي كل المعلومات في مكان واحد. اليوم أنا طالبة دكتوراه في ألمانيا 🇩🇪</p>
+          <div class="story-author">
+            <div class="story-avatar">س</div>
+            <div>
+              <div class="story-name">سارة م.</div>
+              <div class="story-detail">منحة DAAD — هندسة ميكاترونيك</div>
+            </div>
+          </div>
+        </div>
+        <div class="story-card featured">
+          <div class="story-quote">"</div>
+          <p class="story-text">الموقع نظيف وسريع وفيه تفاصيل حقيقية مش كلام فاضي. قدمت على المنحة التركية وانقبلت من أول طلب!</p>
+          <div class="story-author">
+            <div class="story-avatar">أ</div>
+            <div>
+              <div class="story-name">أحمد ك.</div>
+              <div class="story-detail">Türkiye Bursları — علوم حاسوب</div>
+            </div>
+          </div>
+        </div>
+        <div class="story-card">
+          <div class="story-quote">"</div>
+          <p class="story-text">المساعد الذكي ساعدني أفهم كل متطلبات المنحة الصينية خطوة بخطوة. ما توقعت يكون بهالسهولة!</p>
+          <div class="story-author">
+            <div class="story-avatar">ل</div>
+            <div>
+              <div class="story-name">لمى ر.</div>
+              <div class="story-detail">CSC China — طب بشري</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ARTICLES SECTION ======= -->
+  <section class="articles-section" id="articles">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">📝 مقالات</div>
+        <h2>مقالات ونصائح</h2>
+        <p>دليلك الكامل للنجاح في رحلة القبول الخارجي</p>
+      </div>
+      <div class="articles-grid" id="articlesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======= ALERT MODAL ======= -->
+  <div class="modal-overlay" id="alertModal" onclick="closeModal('alertModal')">
+    <div class="modal-box alert-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('alertModal')">✕</button>
+      <div class="alert-modal-inner">
+        <div class="alert-icon">🔔</div>
+        <h2>فعّل تنبيهاتك الذكية</h2>
+        <p>سنرسل لك إيميلاً فور فتح أي منحة تناسب ملفك الشخصي</p>
+        <div class="alert-form">
+          <input type="email" placeholder="بريدك الإلكتروني" id="alertEmail" />
+          <select id="alertField">
+            <option value="">اختر تخصصك</option>
+            <option>هندسة حاسوب</option>
+            <option>طب</option>
+            <option>إدارة أعمال</option>
+            <option>علوم حاسوب</option>
+            <option>أدب عربي</option>
+            <option>اقتصاد</option>
+            <option>كل التخصصات</option>
+          </select>
+          <select id="alertCountry">
+            <option value="">اختر الدولة المفضلة</option>
+            <option>تركيا</option>
+            <option>ألمانيا</option>
+            <option>رومانيا</option>
+            <option>الصين</option>
+            <option>أي دولة</option>
+          </select>
+          <button class="btn-activate" onclick="activateAlert()">فعّل التنبيه ✦</button>
+        </div>
+        <p class="alert-note">* لن نرسل لك إعلانات. وعد.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= ADMIN PANEL ======= -->
+  <div class="modal-overlay" id="adminModal" onclick="closeModal('adminModal')">
+    <div class="modal-box admin-panel-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+      <div class="admin-inner">
+        <div id="adminLogin">
+          <div class="admin-logo">⚙ لوحة تحكم منحتي</div>
+          <p>هذه المنطقة مخصصة للمشرف فقط</p>
+          <input type="password" id="adminPassword" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')adminLogin()" />
+          <button class="btn-login" onclick="adminLogin()">دخول ←</button>
+          <p class="admin-hint">كلمة المرور التجريبية: <strong>منحتي2025</strong></p>
+        </div>
+        <div id="adminDashboard" style="display:none;">
+          <div class="admin-header-bar">
+            <h2>⚙ لوحة تحكم منحتي</h2>
+            <div class="admin-stats-mini">
+              <span>📚 <strong id="adminScholarCount">8</strong> منحة</span>
+              <span>📝 <strong>3</strong> مقالات</span>
+            </div>
+          </div>
+          <div class="admin-tabs">
+            <button class="atab active" onclick="switchAdminTab('add', this)">➕ إضافة منحة</button>
+            <button class="atab" onclick="switchAdminTab('manage', this)">📋 إدارة المنح</button>
+            <button class="atab" onclick="switchAdminTab('article', this)">✏ إضافة مقال</button>
+          </div>
+          <div class="admin-tab-content" id="tabAdd">
+            <div class="admin-form">
+              <input type="text" id="aTitle" placeholder="✦ اسم المنحة" />
+              <div class="form-row">
+                <select id="aCountry">
+                  <option value="">🌍 الدولة</option>
+                  <option>تركيا</option><option>ألمانيا</option><option>رومانيا</option>
+                  <option>الصين</option><option>المجر</option><option>كندا</option>
+                  <option>أمريكا</option><option>اليابان</option>
+                </select>
+                <select id="aType">
+                  <option value="">📚 النوع</option>
+                  <option value="bachelor">بكالوريوس</option>
+                  <option value="master">ماجستير</option>
+                  <option value="phd">دكتوراه</option>
+                  <option value="short">قصيرة المدى</option>
+                  <option value="course">كورس مجاني</option>
+                </select>
+              </div>
+              <input type="text" id="aField" placeholder="🎓 التخصص" />
+              <input type="date" id="aDeadline" />
+              <textarea id="aDesc" rows="3" placeholder="📝 وصف مختصر للمنحة..."></textarea>
+              <input type="url" id="aLink" placeholder="🔗 رابط التقديم الرسمي" />
+              <select id="aCover">
+                <option value="full">✅ تغطية كاملة</option>
+                <option value="partial">⚡ تغطية جزئية</option>
+              </select>
+              <button class="btn-publish" onclick="addScholarship()">نشر المنحة ✦</button>
+            </div>
+          </div>
+          <div class="admin-tab-content" id="tabManage" style="display:none;">
+            <div class="admin-list" id="adminScholarList"></div>
+          </div>
+          <div class="admin-tab-content" id="tabArticle" style="display:none;">
+            <div class="admin-form">
+              <input type="text" id="artTitle" placeholder="✦ عنوان المقال" />
+              <select id="artCategory">
+                <option>نصائح عامة</option>
+                <option>كيفية كتابة Motivation Letter</option>
+                <option>تحضير للـ IELTS</option>
+                <option>الحياة في الخارج</option>
+              </select>
+              <textarea id="artContent" rows="5" placeholder="✏ محتوى المقال..."></textarea>
+              <button class="btn-publish" onclick="addArticle()">نشر المقال ✦</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-icon">✦</span>
+            <span class="logo-text">مَنحَتي</span>
+          </div>
+          <p>بوابتك الذكية للمنح الدراسية العالمية. نجمع، نصنف، ونوجه — ومساعدنا الذكي معك في كل خطوة.</p>
+          <div class="footer-social">
+            <a href="#" title="تيليجرام" aria-label="تيليجرام">✈</a>
+            <a href="#" title="انستغرام" aria-label="انستغرام">◈</a>
+            <a href="#" title="يوتيوب" aria-label="يوتيوب">▶</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>استكشف</h4>
+          <a href="#scholarships">المنح الدراسية</a>
+          <a href="#guides">أدلة التقديم</a>
+          <a href="#tools">أدوات التحضير</a>
+          <a href="#articles">المقالات</a>
+        </div>
+        <div class="footer-links">
+          <h4>المنح الأكثر طلباً</h4>
+          <a href="#">المنحة التركية</a>
+          <a href="#">منحة DAAD الألمانية</a>
+          <a href="#">منح الصين CSC</a>
+          <a href="#">المنحة الرومانية</a>
+        </div>
+        <div class="footer-newsletter">
+          <h4>🔔 تنبيهات المنح</h4>
+          <p>كن أول من يعرف عند فتح منح جديدة</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="بريدك الإلكتروني" />
+            <button onclick="showToast('تم الاشتراك بنجاح! ✦')">اشترك</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 منحتي. جميع الحقوق محفوظة. صُنع بـ ♥ بواسطة <strong style="color:var(--gold)">م.سجى اقديح</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
